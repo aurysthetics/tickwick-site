@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["M88B373C9A.app.tickwick"],
+        "components": [{ "/": "/i/*", "comment": "Friend invites: tickwick.app/i/<CODE> opens Add a friend" }]
+      }
+    ]
+  }
+}

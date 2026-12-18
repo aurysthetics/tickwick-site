@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tickwick · a friend invites you</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #F4EAD5;
+         font-family: Nunito, system-ui, sans-serif; color: #3A2517; }
+  .card { max-width: 340px; margin: 24px; padding: 24px 20px; background: #FFF9EE; border: 3px solid #4A2E1F;
+          border-radius: 20px; box-shadow: 0 4px 0 #4A2E1F; text-align: center; display: flex; flex-direction: column; gap: 14px; }
+  h1 { margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; }
+  p { margin: 0; font-size: 15px; line-height: 1.45; color: #4A3527; }
+  .code { height: 48px; border-radius: 12px; border: 2.5px dashed #4A2E1F; display: flex; align-items: center;
+          justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0.08em; }
+  .small { font-size: 13px; color: #6B5443; }
+</style>
+</head>
+<body>
+<!-- The invite page tickwick.app/i/<CODE> (spec 09). GitHub Pages serves this 404 page for every unknown path:
+     with the app installed, iOS opens the app instead (apple-app-site-association); without it, the code shows here. -->
+<main class="card">
+  <h1 id="title">Tickwick</h1>
+  <p id="line">A cozy village where each habit is a villager.</p>
+  <div class="code" id="code" hidden></div>
+  <!-- No store button until spec 11 (external TestFlight, then the App Store): the beta is private.
+       Text from the Writing checklist (provisional). -->
+  <p class="small">Tickwick is in private beta. Ask your friend for a TestFlight invite.</p>
+  <p class="small" id="how" hidden>Once your village is saved with Apple or Google, open Friends › Add and type this code.</p>
+</main>
+<script>
+  var m = location.pathname.match(/^\/i\/([A-Za-z]{3})-?([0-9]{4})\/?$/);
+  if (m) {
+    var code = m[1].toUpperCase() + '-' + m[2];
+    document.getElementById('title').textContent = 'A friend invites you to Tickwick';
+    document.getElementById('line').textContent = 'Their village is waiting for yours. Your friend’s code:';
+    var c = document.getElementById('code'); c.textContent = code; c.hidden = false;
+    document.getElementById('how').hidden = false;
+  }
+</script>
+</body>
+</html>
