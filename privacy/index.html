@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tickwick · Privacy</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #F4EAD5; font-family: Nunito, system-ui, sans-serif; color: #3A2517; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 20px 48px; }
+  .card { background: #FFF9EE; border: 3px solid #4A2E1F; border-radius: 20px; box-shadow: 0 4px 0 #4A2E1F;
+          padding: 22px 22px 10px; margin-bottom: 20px; }
+  h1 { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 32px; margin: 0 0 6px; }
+  h2 { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; margin: 0 0 10px; }
+  p, li { font-size: 15.5px; line-height: 1.55; color: #4A3527; }
+  .muted { color: #8A7660; font-size: 13.5px; }
+  a { color: #3A2517; }
+</style>
+</head>
+<body>
+<!-- Reviewed Dec 19 (design chat): controller, legal bases, processors, retention, rights, children. Kept in step with
+     docs/app-privacy.md and App/PrivacyInfo.xcprivacy. The "Share usage stats" switch ships with Fix 11.x. -->
+<main>
+  <h1>Privacy</h1>
+  <p class="muted">Tickwick · last updated December 19, 2026</p>
+
+  <section class="card">
+    <h2>The short version</h2>
+    <ul>
+      <li>Your village lives on your phone first. It is also saved on our server so it survives a new phone.</li>
+      <li>We never sell your data, show ads or track you across apps.</li>
+      <li>Friends see your villagers and your first name. They never see the names of your habits, your notes or your numbers.</li>
+      <li>Anonymous usage stats help us improve the app. You can turn them off in Léa’s house.</li>
+      <li>You can export your village or delete it, on the phone and on our server, from Léa’s house in the app.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Who we are</h2>
+    <p>Tickwick is published by Aurélien Eveillard, entrepreneur individuel (micro-entreprise), SIRET 132 952 037 00019, Angers, France. He is the data controller for the data described here. Questions and requests: <a href="mailto:hello@tickwick.app">hello@tickwick.app</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>What is stored, and where</h2>
+    <ul>
+      <li><b>On your phone</b>: your first name, your villagers, habits, check-ins, notes, evening answers, letters and discoveries.</li>
+      <li><b>On our server</b> (Supabase, hosted in the European Union): a copy of the same, tied to an account. At first the account is anonymous; you can link it to Apple or Google to bring your village to a new phone. Sign in with Apple gives us no name or email; linking Google keeps that account’s email address with your account.</li>
+      <li><b>Your friends’ view</b>: your first name, your villagers’ names and looks, their rank, their light, and whether their house is lit tonight. Never a habit name, a goal, a note or a number.</li>
+      <li><b>The Village Pass</b>: payments go through Apple; we never see your card. RevenueCat keeps the state of your subscription and of gifts, tied to your account id.</li>
+    </ul>
+    <p>Why: to run the app you chose to use, keep your village safe and let you play with friends (the contract between us).</p>
+  </section>
+
+  <section class="card">
+    <h2>Apple Health</h2>
+    <p>Only if you connect it, and only for Wander, the walking villager. Tickwick reads your daily step count, never writes to Health, and reads nothing else. Wander’s step count for each day is saved with your village. Health data is never used for analytics or advertising.</p>
+    <p>Step counts are health data, so we only read them with your explicit consent: the permission you give in the app and in Apple Health. You can withdraw it at any time in Léa’s house › Village › Apple Health, or in the Health app.</p>
+  </section>
+
+  <section class="card">
+    <h2>Usage stats</h2>
+    <p>To see which parts of the app work, Tickwick sends anonymous events to PostHog (hosted in the European Union): for example “the app was opened” or “a habit was checked”, with a random id made on your phone. No profile is built, your IP address is discarded, and events never hold your name, your habits, your notes, your letters or Health values.</p>
+    <p>Why: our legitimate interest in understanding how the app is used, to fix and improve it. You can object at any time: turn off Léa’s house › Village › Share usage stats; from then on nothing is sent and your random id is deleted.</p>
+    <p>Crash reports come only from Apple, if you share them with developers in your iPhone’s settings.</p>
+  </section>
+
+  <section class="card">
+    <h2>Notifications</h2>
+    <p>The evening knock is a notification planned on your phone. Nothing about it is sent anywhere.</p>
+  </section>
+
+  <section class="card">
+    <h2>Who else handles your data</h2>
+    <ul>
+      <li><b>Supabase</b>: our server and database, in the European Union (Ireland).</li>
+      <li><b>PostHog</b>: usage stats, in the European Union.</li>
+      <li><b>RevenueCat</b>: the state of your Village Pass and gifts. RevenueCat is based in the United States; transfers rely on the European Commission’s standard contractual clauses.</li>
+      <li><b>Apple</b>: payments, Sign in with Apple, Apple Health, notifications. <b>Google</b>: only if you link a Google account.</li>
+      <li><b>Infomaniak</b>: our email, in Switzerland, if you write to us.</li>
+    </ul>
+    <p>Each of them only processes your data to provide their service to us.</p>
+  </section>
+
+  <section class="card">
+    <h2>How long we keep it</h2>
+    <ul>
+      <li>Your village on our server: as long as your account exists. It is deleted when you delete your village, and an anonymous account not used for 90 days is deleted on its own. Copies may stay a short time in our host’s rolling backups.</li>
+      <li>Your Village Pass record at RevenueCat: until you delete your village.</li>
+      <li>Usage stats: 1 year at PostHog.</li>
+      <li>Emails you send us: as long as needed to answer you.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Your rights</h2>
+    <ul>
+      <li><b>Export</b>: Léa’s house › Help › Export my village gives you a JSON file with everything you wrote.</li>
+      <li><b>Delete</b>: Léa’s house › Help › Delete my village deletes your village on the phone and on our server, your friendships and letters included, and removes Tickwick’s access to your Apple account. It cannot be undone. A Village Pass subscription is managed by Apple: cancel it in your iPhone’s settings.</li>
+      <li>Under the GDPR you can also ask to access, correct or delete your data, limit or object to its use, or withdraw your consent. Write to <a href="mailto:hello@tickwick.app">hello@tickwick.app</a>; we answer within a month.</li>
+      <li>You can complain to the CNIL (<a href="https://www.cnil.fr">cnil.fr</a>) or your local data protection authority.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Children</h2>
+    <p>Tickwick is suitable for all ages. If you are under 15, ask a parent before you link an Apple or Google account or connect Apple Health.</p>
+  </section>
+
+  <section class="card">
+    <h2>Changes</h2>
+    <p>If this policy changes, we update this page and the date at the top. If a change affects what leaves your phone, we tell you in the app first.</p>
+  </section>
+</main>
+</body>
+</html>

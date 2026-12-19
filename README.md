@@ -2,7 +2,7 @@
 
 The site of tickwick.app (spec 09): `.well-known/apple-app-site-association` (universal links `/i/*` → the app's
 "Add a friend"), the invite page (`404.html`: GitHub Pages serves it for `/i/<CODE>`; `index.html` is the same page),
-later the privacy page (spec 11).
+the privacy page `privacy/index.html` (spec 11.3, served at `tickwick.app/privacy`).
 
 The app's repo is private, so the site is published from a separate **public** repo,
 [aurysthetics/tickwick-site](https://github.com/aurysthetics/tickwick-site), which holds only the content of this
