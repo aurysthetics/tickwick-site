@@ -3,41 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tickwick · a friend invites you</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;800&display=swap" rel="stylesheet">
+<title>Tickwick</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/art/AppIcon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #F4EAD5;
-         font-family: Nunito, system-ui, sans-serif; color: #3A2517; }
-  .card { max-width: 340px; margin: 24px; padding: 24px 20px; background: #FFF9EE; border: 3px solid #4A2E1F;
-          border-radius: 20px; box-shadow: 0 4px 0 #4A2E1F; text-align: center; display: flex; flex-direction: column; gap: 14px; }
-  h1 { margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; }
-  p { margin: 0; font-size: 15px; line-height: 1.45; color: #4A3527; }
-  .code { height: 48px; border-radius: 12px; border: 2.5px dashed #4A2E1F; display: flex; align-items: center;
-          justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0.08em; }
-  .small { font-size: 13px; color: #6B5443; }
+  .lost { min-height: calc(100vh - 76px - 200px); display: flex; align-items: center; justify-content: center; padding: 24px 20px 64px; }
+  .lost .card { max-width: 380px; width: 100%; padding: 26px 22px 24px; background: var(--cream); text-align: center;
+                display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .lost .ball { width: 112px; }
+  .lost h1 { font-size: 27px; }
+  .lost p { font-size: 15.5px; line-height: 1.5; color: #4A3527; }
+  .lost .small { font-size: 13.5px; color: var(--text-2); }
+  .code { width: 100%; height: 52px; border-radius: 12px; border: 2.5px dashed var(--ink); display: flex; align-items: center;
+          justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: .08em; }
+  .lost .btn { width: 100%; }
 </style>
 </head>
 <body>
-<!-- The invite page tickwick.app/i/<CODE> (spec 09). GitHub Pages serves this 404 page for every unknown path:
-     with the app installed, iOS opens the app instead (apple-app-site-association); without it, the code shows here. -->
-<main class="card">
-  <h1 id="title">Tickwick</h1>
-  <p id="line">A cozy village where each habit is a villager.</p>
-  <div class="code" id="code" hidden></div>
-  <!-- No store button until spec 11 (external TestFlight, then the App Store): the beta is private.
-       Text from the Writing checklist (provisional). -->
-  <p class="small">Tickwick is in private beta. Ask your friend for a TestFlight invite.</p>
-  <p class="small" id="how" hidden>Once your village is saved with Apple or Google, open Friends › Add and type this code.</p>
+<!-- GitHub Pages serves this page for every unknown path. Two cases:
+     · tickwick.app/i/<CODE>, the friend invite (spec 09): with the app installed, iOS opens "Add a friend" instead
+       (apple-app-site-association); without it, the code shows here with the App Store button.
+     · any other path: a simple "not found" with a way home. -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/art/AppIcon.svg" alt="">Tickwick</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-hide" href="/#villagers">Villagers</a>
+      <a class="nav-hide" href="/#pass">Village Pass</a>
+      <a href="/support">Help</a>
+    </nav>
+  </div>
+</header>
+
+<main class="lost">
+  <div class="card" id="invite" hidden>
+    <div class="ball" aria-hidden="true"><img src="/assets/art/villager_hugs_shadow.svg" alt=""><img src="/assets/art/villager_hugs_body.svg" alt=""><img src="/assets/art/villager_hugs_eyes_happy.svg" alt=""></div>
+    <h1>A friend invites you to Tickwick</h1>
+    <p>Their village is waiting for yours. Your friend’s code:</p>
+    <div class="code" id="code"></div>
+    <span class="btn store is-soon" data-store><span class="apple-line"><small>Coming soon</small>on the App Store</span></span>
+    <p class="small">Once your village is saved with Apple or Google, open Friends › Add and type this code.</p>
+  </div>
+
+  <div class="card" id="notfound" hidden>
+    <div class="ball" aria-hidden="true"><img src="/assets/art/villager_wander_shadow.svg" alt=""><img src="/assets/art/villager_wander_body.svg" alt=""><img src="/assets/art/villager_wander_eyes_happy.svg" alt=""></div>
+    <h1>This page isn’t here</h1>
+    <p>Wander took a shortcut, and this page got lost on the way.</p>
+    <a class="btn" href="/">Back to the village</a>
+  </div>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><img src="/assets/art/AppIcon.svg" alt="">Tickwick</a>
+      <p class="small">A cosy village for your habits. Published by Aurélien Eveillard, entrepreneur individuel, Angers, France.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/support">Help</a>
+      <a href="/privacy">Privacy</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+      <a href="mailto:hello@tickwick.app">hello@tickwick.app</a>
+    </nav>
+  </div>
+</footer>
 <script>
   var m = location.pathname.match(/^\/i\/([A-Za-z]{3})-?([0-9]{4})\/?$/);
   if (m) {
-    var code = m[1].toUpperCase() + '-' + m[2];
-    document.getElementById('title').textContent = 'A friend invites you to Tickwick';
-    document.getElementById('line').textContent = 'Their village is waiting for yours. Your friend’s code:';
-    var c = document.getElementById('code'); c.textContent = code; c.hidden = false;
-    document.getElementById('how').hidden = false;
+    document.title = "Tickwick · a friend invites you";
+    document.getElementById("code").textContent = m[1].toUpperCase() + "-" + m[2];
+    document.getElementById("invite").hidden = false;
+  } else {
+    document.title = "Tickwick · page not found";
+    document.getElementById("notfound").hidden = false;
   }
 </script>
+<script src="/assets/site.js"></script>
 </body>
 </html>

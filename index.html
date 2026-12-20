@@ -3,41 +3,413 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tickwick · a friend invites you</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;800&display=swap" rel="stylesheet">
+<title>Tickwick · A cosy village for your habits</title>
+<meta name="description" content="Tickwick is a habit tracker for iPhone where every habit is a villager. Tick off a habit and their house lights up. Miss a day and nothing resets.">
+<meta name="theme-color" content="#3A3369">
+<link rel="icon" href="/assets/art/AppIcon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #F4EAD5;
-         font-family: Nunito, system-ui, sans-serif; color: #3A2517; }
-  .card { max-width: 340px; margin: 24px; padding: 24px 20px; background: #FFF9EE; border: 3px solid #4A2E1F;
-          border-radius: 20px; box-shadow: 0 4px 0 #4A2E1F; text-align: center; display: flex; flex-direction: column; gap: 14px; }
-  h1 { margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; }
-  p { margin: 0; font-size: 15px; line-height: 1.45; color: #4A3527; }
-  .code { height: 48px; border-radius: 12px; border: 2.5px dashed #4A2E1F; display: flex; align-items: center;
-          justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0.08em; }
-  .small { font-size: 13px; color: #6B5443; }
+  /* ---------- Hero: the village at dusk ---------- */
+  .hero { position: relative; overflow: hidden; color: var(--cream); background: var(--dusk-1); }
+  .hero .sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .star { position: absolute; pointer-events: none; }
+  .hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: start;
+                padding-top: 48px; padding-bottom: 0; }
+  .hero-copy { padding-top: 40px; padding-bottom: 300px; }
+  .hero .kicker { color: #F6D9B8; }
+  .hero h1 { font-size: clamp(44px, 6.2vw, 78px); margin: 14px 0 20px; }
+  .hero-lead { font-size: 20px; line-height: 1.5; max-width: 520px; color: #FBEBDD; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 30px; }
+  .cta-note { font-size: 14.5px; color: #F6D9B8; font-weight: 700; }
+  .hero-phone { position: relative; justify-self: center; width: min(310px, 100%); margin-top: 6px; z-index: 1; }
+  .hero-phone .phone { box-shadow: 0 8px 0 var(--ink), 0 30px 60px rgba(30, 20, 50, .35); }
+  .scene { position: absolute; left: 0; right: 0; bottom: 0; height: 240px; z-index: 3; pointer-events: none; }
+  .ground-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .house { position: absolute; bottom: 118px; }
+  .house img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .house img:first-child { filter: brightness(.8) saturate(.88); }
+  .house .glow { filter: drop-shadow(0 0 5px #FFC65C) drop-shadow(0 0 12px rgba(255, 198, 92, .7)); }
+  .house.h1 { left: 1%; width: 210px; height: 184px; }
+  .house.h2 { left: 15%; width: 170px; height: 149px; bottom: 124px; }
+  .house.h3 { right: 2%; width: 220px; height: 192px; }
+  .house.h4 { left: 38%; width: 150px; height: 131px; bottom: 128px; }
+  .lantern { position: absolute; width: 26px; bottom: 116px; filter: drop-shadow(0 0 8px rgba(255, 198, 92, .9)); }
+  .lantern.l1 { left: 13%; } .lantern.l2 { left: 29%; } .lantern.l3 { right: 15%; } .lantern.l4 { left: 50%; }
+  .scene .v { position: absolute; width: 74px; }
+  .scene .v1 { left: 7%; bottom: 52px; } .scene .v2 { left: 22%; bottom: 40px; width: 68px; }
+  .scene .v3 { right: 8%; bottom: 46px; } .scene .v4 { left: 42%; bottom: 36px; width: 80px; }
+  @media (max-width: 980px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-copy { padding: 20px 0 0; } .hero-lead { margin: 0 auto; } .cta-row { justify-content: center; }
+    .hero-phone { width: 250px; margin: 36px auto 0; padding-bottom: 150px; }
+    .house.h2, .house.h4, .lantern.l2, .lantern.l4 { display: none; }
+    .house.h1 { left: -40px; } .house.h3 { right: -40px; }
+    .scene .v2, .scene .v4 { display: none; } .scene .v1 { left: 4%; } .scene .v3 { right: 4%; }
+  }
+  @media (max-width: 560px) {
+    .house.h1, .house.h3 { width: 150px; height: 131px; bottom: 124px; }
+    .scene { height: 210px; } .scene .v { width: 58px; }
+  }
+
+  /* ---------- Sections ---------- */
+  section.block { padding: 96px 0; }
+  .block-head { max-width: 640px; margin-bottom: 44px; }
+  .block-head h2 { font-size: clamp(34px, 4.4vw, 50px); margin: 10px 0 14px; }
+  .block-head p { font-size: 18.5px; color: var(--text-2); }
+  .center { text-align: center; margin-left: auto; margin-right: auto; }
+
+  /* Villagers */
+  .villagers { background: var(--cream); border-top: 3px solid var(--ink); }
+  .vgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .vcard { overflow: hidden; display: flex; flex-direction: column; transition: transform .2s; }
+  .vstage { height: 150px; display: flex; align-items: center; justify-content: center; border-bottom: 3px solid var(--ink); }
+  .vstage .ball { width: 118px; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+  .vcard:hover .ball { transform: translateY(-8px); }
+  .vtext { padding: 16px 18px 20px; }
+  .vtext h3 { font-size: 23px; }
+  .tag { display: inline-block; margin-top: 6px; font-size: 12.5px; font-weight: 800; padding: 2px 10px; border-radius: 99px;
+         border: 2px solid var(--ink); background: color-mix(in srgb, var(--c) 28%, #FFF6E6); }
+  .vtext p { margin-top: 10px; font-size: 15.5px; color: var(--text-2); line-height: 1.45; }
+  @media (max-width: 980px) { .vgrid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 680px) { .vgrid { grid-template-columns: repeat(2, 1fr); gap: 14px; } .vstage { height: 120px; } .vstage .ball { width: 92px; } .vtext { padding: 12px 14px 16px; } .vtext h3 { font-size: 20px; } }
+
+  /* How it works */
+  .how { background: var(--sand); }
+  .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .step { padding: 30px 30px 0; display: grid; grid-template-columns: 1fr 190px; gap: 22px; overflow: hidden; background: var(--cream); }
+  .step h3 { font-size: 27px; margin: 8px 0 10px; }
+  .step p { color: var(--text-2); }
+  .step .num { font-family: Fredoka, sans-serif; font-weight: 600; width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--ink);
+               background: var(--orange); color: #fff; display: grid; place-items: center; font-size: 18px; }
+  .step .phone { border-bottom: 0; border-radius: 30px 30px 0 0; box-shadow: none; height: 300px; align-self: end; }
+  .step .phone img { height: 100%; object-fit: cover; object-position: top; }
+  .ranks { margin-top: 28px; padding: 30px 30px 26px; background: var(--cream); }
+  .ranks-row { display: grid; grid-template-columns: 1fr 1.25fr; gap: 30px; align-items: center; }
+  .ranks h3 { font-size: 27px; margin-bottom: 10px; }
+  .ranks p { color: var(--text-2); }
+  .ranks ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: start; }
+  .ranks li { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .ranks li img { width: 100%; max-width: 150px; aspect-ratio: 320 / 280; object-fit: contain; object-position: bottom; }
+  .ranks li span { white-space: nowrap; }
+  .ranks li b { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; margin-top: 4px; }
+  .ranks li span { font-size: 14px; color: var(--muted); font-weight: 700; }
+  @media (max-width: 980px) { .steps { grid-template-columns: 1fr; } .ranks-row { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .step { grid-template-columns: 1fr; padding: 24px 22px 0; } .step .phone { width: 210px; height: 250px; justify-self: center; } .ranks { padding: 24px 20px; } .ranks ol { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; } .ranks li img { max-width: 120px; } }
+
+  /* Never scolds */
+  .gentle { background: #E7EFD3; border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+  .gentle .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .gentle h2 { font-size: clamp(34px, 4.4vw, 50px); margin: 10px 0 16px; }
+  .gentle p { font-size: 18.5px; color: var(--text-2); }
+  .gentle ul { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-weight: 700; }
+  .gentle li { display: flex; gap: 12px; align-items: baseline; }
+  .gentle li::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: #6E9A4C; border: 2.5px solid var(--ink); transform: translateY(1px); }
+  .moods { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 34px; background: var(--cream); }
+  .mood { text-align: center; }
+  .mood .ball { width: 150px; margin: 0 auto; }
+  .mood span { display: block; margin-top: 6px; font-weight: 800; color: var(--muted); font-size: 14.5px; }
+  .moods .arrow { font-family: Fredoka, sans-serif; font-size: 40px; color: var(--muted); }
+  @media (max-width: 880px) { .gentle .wrap { grid-template-columns: 1fr; } .gentle .wrap > * { min-width: 0; } .moods { padding: 24px 16px; gap: 10px; } .mood .ball { width: 104px; } }
+
+  /* Features */
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 34px 0; }
+  .feature + .feature { border-top: 3px dashed #D9C6A6; }
+  .feature.flip .f-copy { order: 2; }
+  .f-copy h2 { font-size: clamp(30px, 3.6vw, 42px); margin: 10px 0 14px; }
+  .f-copy p { font-size: 18px; color: var(--text-2); }
+  .f-copy p + p { margin-top: 12px; }
+  .pass-pill { display: inline-block; font-size: 12.5px; font-weight: 800; padding: 3px 10px; border-radius: 99px; border: 2px solid var(--ink);
+               background: #FBE3B5; color: var(--text); letter-spacing: .02em; vertical-align: 3px; margin-left: 6px; }
+  .f-shots { display: flex; justify-content: center; align-items: flex-start; gap: 20px; }
+  .f-shots .phone { width: 230px; }
+  .f-shots .phone:nth-child(2) { margin-top: 48px; }
+  @media (max-width: 880px) {
+    .feature { grid-template-columns: 1fr; gap: 30px; } .feature.flip .f-copy { order: 0; }
+    .f-shots .phone { width: 46%; max-width: 220px; }
+  }
+
+  /* Village Pass */
+  .pass { background: var(--cream); border-top: 3px solid var(--ink); }
+  .plans { display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; align-items: stretch; max-width: 920px; margin: 0 auto; }
+  .plan { padding: 28px 28px 30px; }
+  .plan h3 { font-size: 28px; }
+  .plan .price { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; margin: 6px 0 2px; }
+  .plan .price-note { color: var(--muted); font-size: 14.5px; font-weight: 700; }
+  .plan ul { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 11px; }
+  .plan li { display: flex; gap: 12px; align-items: baseline; }
+  .plan li::before { content: ""; flex: none; width: 15px; height: 9px; border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(-45deg) translate(2px, -2px); }
+  .plan.free { background: var(--card); }
+  .plan.vp { background: #FBE9C8; }
+  .small-print { max-width: 920px; margin: 22px auto 0; color: var(--muted); font-size: 13.5px; text-align: center; }
+
+  /* Promise */
+  .promise { background: var(--sand); }
+  .promise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .promise-grid .card { padding: 24px; background: var(--cream); }
+  .promise-grid h3 { font-size: 22px; margin-bottom: 8px; }
+  .promise-grid p { color: var(--text-2); font-size: 16px; }
+  @media (max-width: 880px) { .promise-grid, .plans { grid-template-columns: 1fr; } }
+
+  /* Closing */
+  .closing { position: relative; overflow: hidden; color: var(--cream); text-align: center; background: var(--dusk-1); padding: 110px 0 0; }
+  .closing .sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .closing .wrap { position: relative; z-index: 2; }
+  .closing h2 { font-size: clamp(36px, 5vw, 58px); margin-bottom: 14px; }
+  .closing p { font-size: 19px; color: #FBEBDD; }
+  .closing .cta-row { justify-content: center; }
+  .closing-street { position: relative; z-index: 2; display: flex; justify-content: center; align-items: flex-end; gap: clamp(6px, 2vw, 28px); margin-top: 56px; padding: 0 12px; }
+  .closing-street .ball { width: clamp(40px, 8vw, 96px); margin-bottom: -10px; }
+  .closing-ground { position: relative; z-index: 1; height: 54px; background: #8FAE57; border-top: 4px solid var(--ink); }
 </style>
 </head>
 <body>
-<!-- The invite page tickwick.app/i/<CODE> (spec 09). GitHub Pages serves this 404 page for every unknown path:
-     with the app installed, iOS opens the app instead (apple-app-site-association); without it, the code shows here. -->
-<main class="card">
-  <h1 id="title">Tickwick</h1>
-  <p id="line">A cozy village where each habit is a villager.</p>
-  <div class="code" id="code" hidden></div>
-  <!-- No store button until spec 11 (external TestFlight, then the App Store): the beta is private.
-       Text from the Writing checklist (provisional). -->
-  <p class="small">Tickwick is in private beta. Ask your friend for a TestFlight invite.</p>
-  <p class="small" id="how" hidden>Once your village is saved with Apple or Google, open Friends › Add and type this code.</p>
+
+<header class="hero">
+  <svg class="sky" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true"><rect width="1440" height="1000" fill="#3A3369"/><path d="M0 150 Q90 138 180 150 Q270 162 360 150 Q450 138 540 150 Q630 162 720 150 Q810 138 900 150 Q990 162 1080 150 Q1170 138 1260 150 Q1350 162 1440 150 V1000 H0 Z" fill="#544479"/><path d="M0 310 Q90 298 180 310 Q270 322 360 310 Q450 298 540 310 Q630 322 720 310 Q810 298 900 310 Q990 322 1080 310 Q1170 298 1260 310 Q1350 322 1440 310 V1000 H0 Z" fill="#7E5389"/><path d="M0 450 Q90 438 180 450 Q270 462 360 450 Q450 438 540 450 Q630 462 720 450 Q810 438 900 450 Q990 462 1080 450 Q1170 438 1260 450 Q1350 462 1440 450 V1000 H0 Z" fill="#AE658B"/><path d="M0 570 Q90 558 180 570 Q270 582 360 570 Q450 558 540 570 Q630 582 720 570 Q810 558 900 570 Q990 582 1080 570 Q1170 558 1260 570 Q1350 582 1440 570 V1000 H0 Z" fill="#D67F84"/><path d="M0 670 Q90 658 180 670 Q270 682 360 670 Q450 658 540 670 Q630 682 720 670 Q810 658 900 670 Q990 682 1080 670 Q1170 658 1260 670 Q1350 682 1440 670 V1000 H0 Z" fill="#EBA283"/></svg>
+  <svg class="star" style="left:32.7%;top:9.2%;width:6px;height:6px;opacity:0.7" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:64.8%;top:5.5%;width:9px;height:9px;opacity:0.9" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:6.7%;top:26.4%;width:11px;height:11px;opacity:0.9" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:4.7%;top:22.8%;width:7px;height:7px;opacity:0.55" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:7.8%;top:6.4%;width:9px;height:9px;opacity:1" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:13.1%;top:12.7%;width:9px;height:9px;opacity:1" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:62.5%;top:47.5%;width:9px;height:9px;opacity:0.55" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:96.7%;top:4.2%;width:9px;height:9px;opacity:1" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:85.1%;top:15.9%;width:6px;height:6px;opacity:0.7" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:15.1%;top:7.7%;width:6px;height:6px;opacity:0.7" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:63.6%;top:19.9%;width:9px;height:9px;opacity:0.7" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:54.7%;top:5.0%;width:6px;height:6px;opacity:0.9" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:6.8%;top:11.9%;width:11px;height:11px;opacity:0.55" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:67.7%;top:22.5%;width:6px;height:6px;opacity:0.55" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:78.8%;top:35.6%;width:11px;height:11px;opacity:0.7" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:72.5%;top:15.8%;width:11px;height:11px;opacity:0.55" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:97.1%;top:7.7%;width:8px;height:8px;opacity:0.55" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:4.8%;top:34.1%;width:6px;height:6px;opacity:0.7" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:75.9%;top:29.5%;width:11px;height:11px;opacity:1" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:86.8%;top:17.1%;width:7px;height:7px;opacity:0.9" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:69.1%;top:30.5%;width:8px;height:8px;opacity:0.9" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:83.3%;top:47.3%;width:9px;height:9px;opacity:0.55" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:6.9%;top:35.7%;width:6px;height:6px;opacity:1" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:64.4%;top:49.7%;width:9px;height:9px;opacity:1" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:81.5%;top:15.7%;width:9px;height:9px;opacity:0.9" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:3.2%;top:24.2%;width:6px;height:6px;opacity:0.7" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:17.5%;top:7.6%;width:6px;height:6px;opacity:0.9" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:6.8%;top:38.9%;width:8px;height:8px;opacity:1" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:13.7%;top:13.9%;width:7px;height:7px;opacity:0.55" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:8.9%;top:23.6%;width:7px;height:7px;opacity:0.9" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:81.3%;top:43.5%;width:7px;height:7px;opacity:0.55" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:94.9%;top:9.2%;width:11px;height:11px;opacity:0.9" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:18.3%;top:13.1%;width:6px;height:6px;opacity:0.9" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:58.7%;top:14.6%;width:11px;height:11px;opacity:0.9" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg>
+  <div class="site-header on-dusk">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/art/AppIcon.svg" alt="">Tickwick</a>
+      <nav class="nav" aria-label="Main">
+        <a class="nav-hide" href="#villagers">Villagers</a>
+        <a class="nav-hide" href="#how">How it works</a>
+        <a href="#pass">Village Pass</a>
+        <a href="/support">Help</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="kicker">A habit tracker for iPhone</p>
+      <h1>Every habit is a villager.</h1>
+      <p class="hero-lead">Tick off a habit and their house lights up. Keep going and they move from a tent to a manor. Missed a day? Nothing resets. They’re just happy to see you back.</p>
+      <div class="cta-row">
+        <span class="btn store is-soon" data-store><span class="apple-line"><small>Coming soon</small>on the App Store</span></span>
+        <span class="cta-note">Free with up to 5 villagers.<br>No ads, no tracking.</span>
+      </div>
+    </div>
+    <div class="hero-phone"><div class="phone"><img src="/assets/screens/village-night.webp" alt="The Tickwick village in the evening: tents with lit doors along a path, and the check button at the bottom." width="603" height="1311"></div></div>
+  </div>
+  <div class="scene"><svg class="ground-svg" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q180 18 360 40 Q540 58 720 40 Q900 18 1080 40 Q1260 58 1440 40 V240 H0 Z" fill="#8FAE57"/><path d="M0 40 Q180 18 360 40 Q540 58 720 40 Q900 18 1080 40 Q1260 58 1440 40" fill="none" stroke="#4A2E1F" stroke-width="4" vector-effect="non-scaling-stroke"/><path d="M0 132 C 360 150 520 104 720 104 C 920 104 1080 150 1440 132 L1440 186 C 1080 204 920 158 720 158 C 520 158 360 204 0 186 Z" fill="#C9A36F"/><path d="M0 132 C 360 150 520 104 720 104 C 920 104 1080 150 1440 132 M0 186 C 360 204 520 158 720 158 C 920 158 1080 204 1440 186" fill="none" stroke="#4A2E1F" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="house h1" aria-hidden="true"><img src="/assets/art/house_longhouse_splash.svg" alt=""><img class="glow" src="/assets/art/house_longhouse_lit.svg" alt=""></div><div class="house h2" aria-hidden="true"><img src="/assets/art/house_cottage_bookmark.svg" alt=""><img class="glow" src="/assets/art/house_cottage_lit.svg" alt=""></div><div class="house h3" aria-hidden="true"><img src="/assets/art/house_manor_zen.svg" alt=""><img class="glow" src="/assets/art/house_manor_lit.svg" alt=""></div><div class="house h4" aria-hidden="true"><img src="/assets/art/tent_sport.svg" alt=""><img class="glow" src="/assets/art/tent_lit_door.svg" alt=""></div><img class="lantern l1" src="/assets/art/lantern_lit.svg" alt="" aria-hidden="true"><img class="lantern l2" src="/assets/art/lantern_lit.svg" alt="" aria-hidden="true"><img class="lantern l3" src="/assets/art/lantern_lit.svg" alt="" aria-hidden="true"><img class="lantern l4" src="/assets/art/lantern_lit.svg" alt="" aria-hidden="true"><div class="ball v v1" aria-hidden="true"><img src="/assets/art/villager_splash_shadow.svg" alt=""><img src="/assets/art/villager_splash_body.svg" alt=""><span class="water-clip"><img src="/assets/art/villager_splash_water.svg" alt=""></span><img src="/assets/art/villager_splash_eyes_happy.svg" alt=""></div><div class="ball v v2" aria-hidden="true"><img src="/assets/art/villager_bookmark_shadow.svg" alt=""><img src="/assets/art/villager_bookmark_body.svg" alt=""><img src="/assets/art/villager_bookmark_eyes_happy.svg" alt=""></div><div class="ball v v3" aria-hidden="true"><img src="/assets/art/villager_zen_shadow.svg" alt=""><img src="/assets/art/villager_zen_body.svg" alt=""><img src="/assets/art/villager_zen_eyes_happy.svg" alt=""></div><div class="ball v v4" aria-hidden="true"><img src="/assets/art/villager_bounce_shadow.svg" alt=""><img src="/assets/art/villager_bounce_body.svg" alt=""><img src="/assets/art/villager_bounce_eyes_happy.svg" alt=""></div></div>
+</header>
+
+<main>
+  <section class="block villagers" id="villagers">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="kicker">The villagers</p>
+        <h2>Meet the neighbours</h2>
+        <p>Eleven villagers, each with a habit and a personality. Pick the ones you need, or make your own for any habit you like.</p>
+      </div>
+      <ul class="vgrid">
+<li class="vcard card"><div class="vstage" style="background:#D6EAF0"><div class="ball " aria-hidden="true"><img src="/assets/art/villager_bounce_shadow.svg" alt=""><img src="/assets/art/villager_bounce_body.svg" alt=""><img src="/assets/art/villager_bounce_eyes_happy.svg" alt=""></div></div><div class="vtext"><h3>Bounce</h3><span class="tag" style="--c:#E9893A">Exercise</span><p>Turns everything into a race. Even the mail.</p></div></li>
+<li class="vcard card"><div class="vstage" style="background:#EAD7B4"><div class="ball " aria-hidden="true"><img src="/assets/art/villager_bookmark_shadow.svg" alt=""><img src="/assets/art/villager_bookmark_body.svg" alt=""><img src="/assets/art/villager_bookmark_eyes_happy.svg" alt=""></div></div><div class="vtext"><h3>Bookmark</h3><span class="tag" style="--c:#C9A86E">Reading</span><p>Reads the last page first. Don’t tell anyone.</p></div></li>
+<li class="vcard card"><div class="vstage" style="background:#2F3A6B"><div class="ball " aria-hidden="true"><img src="/assets/art/villager_snooze_shadow.svg" alt=""><img src="/assets/art/villager_snooze_body.svg" alt=""><img src="/assets/art/villager_snooze_eyes_happy.svg" alt=""></div></div><div class="vtext"><h3>Snooze</h3><span class="tag" style="--c:#4B5A8F">Sleep</span><p>Late for everything, except bedtime.</p></div></li>
+<li class="vcard card"><div class="vstage" style="background:#D3EBF4"><div class="ball " aria-hidden="true"><img src="/assets/art/villager_splash_shadow.svg" alt=""><img src="/assets/art/villager_splash_body.svg" alt=""><span class="water-clip"><img src="/assets/art/villager_splash_water.svg" alt=""></span><img src="/assets/art/villager_splash_eyes_happy.svg" alt=""></div></div><div class="vtext"><h3>Splash</h3><span class="tag" style="--c:#5FA8D3">Hydration</span><p>Always a little bit full. Of water, mostly.</p></div></li>
+<li class="vcard card"><div class="vstage" style="background:#EADFF0"><div class="ball " aria-hidden="true"><img src="/assets/art/villager_zen_shadow.svg" alt=""><img src="/assets/art/villager_zen_body.svg" alt=""><img src="/assets/art/villager_zen_eyes_happy.svg" alt=""></div></div><div class="vtext"><h3>Zen</h3><span class="tag" style="--c:#9C86C2">Meditation</span><p>Takes three breaths before saying hello.</p></div></li>
+<li class="vcard card"><div class="vstage" style="background:#E3EDCB"><div class="ball " aria-hidden="true"><img src="/assets/art/villager_crunch_shadow.svg" alt=""><img src="/assets/art/villager_crunch_body.svg" alt=""><img src="/assets/art/villager_crunch_eyes_happy.svg" alt=""></div></div><div class="vtext"><h3>Crunch</h3><span class="tag" style="--c:#D9574A">Nutrition</span><p>Thinks every apple is a friend.</p></div></li>
+<li class="vcard card"><div class="vstage" style="background:#EFE1B4"><div class="ball " aria-hidden="true"><img src="/assets/art/villager_jingle_shadow.svg" alt=""><img src="/assets/art/villager_jingle_body.svg" alt=""><img src="/assets/art/villager_jingle_eyes_happy.svg" alt=""></div></div><div class="vtext"><h3>Jingle</h3><span class="tag" style="--c:#E8B84A">Money</span><p>Counts coins to fall asleep.</p></div></li>
+<li class="vcard card"><div class="vstage" style="background:#EAD4C6"><div class="ball " aria-hidden="true"><img src="/assets/art/villager_doodle_shadow.svg" alt=""><img src="/assets/art/villager_doodle_body.svg" alt=""><img src="/assets/art/villager_doodle_eyes_happy.svg" alt=""></div></div><div class="vtext"><h3>Doodle</h3><span class="tag" style="--c:#8E3B46">Journaling</span><p>Writes everything down. Even this.</p></div></li>
+<li class="vcard card"><div class="vstage" style="background:#D6EAF3"><div class="ball " aria-hidden="true"><img src="/assets/art/villager_wander_shadow.svg" alt=""><img src="/assets/art/villager_wander_body.svg" alt=""><img src="/assets/art/villager_wander_eyes_happy.svg" alt=""></div></div><div class="vtext"><h3>Wander</h3><span class="tag" style="--c:#B9935A">Walking</span><p>Never takes the same path twice.</p></div></li>
+<li class="vcard card"><div class="vstage" style="background:#D5ECEA"><div class="ball " aria-hidden="true"><img src="/assets/art/villager_polly_shadow.svg" alt=""><img src="/assets/art/villager_polly_body.svg" alt=""><img src="/assets/art/villager_polly_eyes_happy.svg" alt=""></div></div><div class="vtext"><h3>Polly</h3><span class="tag" style="--c:#4FA3A0">Languages</span><p>Says hello in eleven languages.</p></div></li>
+<li class="vcard card"><div class="vstage" style="background:#F7DDE3"><div class="ball " aria-hidden="true"><img src="/assets/art/villager_hugs_shadow.svg" alt=""><img src="/assets/art/villager_hugs_body.svg" alt=""><img src="/assets/art/villager_hugs_eyes_happy.svg" alt=""></div></div><div class="vtext"><h3>Hugs</h3><span class="tag" style="--c:#E596A3">Loved ones</span><p>Delivers letters, hugs and gossip.</p></div></li>
+<li class="vcard card own"><div class="vstage" style="background:#E6EDD3"><div class="ball" aria-hidden="true"><img src="/assets/art/villager_bounce_shadow.svg" alt=""><img src="/assets/art/own_skin_energy.svg" alt=""><img src="/assets/art/own_eyes_happy.svg" alt=""></div></div><div class="vtext"><h3>Your own</h3><span class="tag" style="--c:#6E9A4C">Any habit</span><p>Type the habit, give them a name, pick a skin and their eyes.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block how" id="how">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="kicker">How it works</p>
+        <h2>A few seconds a day</h2>
+        <p>Tickwick is a real habit tracker under the roofs: one list for the day, a calendar, streaks and stats for every villager.</p>
+      </div>
+      <div class="steps">
+        <article class="step card">
+          <div>
+            <span class="num">1</span>
+            <h3>Tick it, count it or time it</h3>
+            <p>Glasses of water, pages, minutes of calm. The check button opens all of today’s habits in one list. One tap and it’s done; tap again to undo.</p>
+          </div>
+          <div class="phone"><img style="object-position:50% 100%" src="/assets/screens/tray.webp" alt="Today’s habits in one tray: Bounce, Splash, Wander and Bookmark." loading="lazy" width="603" height="1311"></div>
+        </article>
+        <article class="step card">
+          <div>
+            <span class="num">2</span>
+            <h3>Their house lights up</h3>
+            <p>Every habit you finish lights a window in the street. In the evening, you can see your day at a glance.</p>
+          </div>
+          <div class="phone"><img style="object-position:50% 62%" src="/assets/screens/village-evening.webp" alt="The village in the evening, under the moon, with lit windows." loading="lazy" width="603" height="1311"></div>
+        </article>
+      </div>
+      <div class="ranks card">
+        <div class="ranks-row">
+          <div>
+            <span class="num" style="font-family:Fredoka,sans-serif;font-weight:600;width:38px;height:38px;border-radius:50%;border:3px solid #4A2E1F;background:#E9893A;color:#fff;display:grid;place-items:center;font-size:18px">3</span>
+            <h3 style="margin-top:8px">They move up</h3>
+            <p>Each day you keep a habit counts towards the next rank, and ranks never go down. The house follows: a tent, a cottage, a longhouse, and one day a manor.</p>
+          </div>
+          <ol><li><img src="/assets/art/tent_sport.svg" alt=""><b>Newcomer</b><span>a tent</span></li><li><img src="/assets/art/house_cottage_bounce.svg" alt=""><b>Regular</b><span>a cottage</span></li><li><img src="/assets/art/house_longhouse_bounce.svg" alt=""><b>Artisan</b><span>a longhouse</span></li><li><img src="/assets/art/house_manor_bounce.svg" alt=""><b>Master</b><span>a manor</span></li></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block gentle">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Built for the long run</p>
+        <h2>Missed a day? Nothing resets.</h2>
+        <p>Nobody blames you here. Your villager looks a little tired, and is very happy when you come back.</p>
+        <ul>
+          <li>Ranks never go down.</li>
+          <li>One missed day a week doesn’t break your streak.</li>
+          <li>Your best streak always stays on display.</li>
+        </ul>
+      </div>
+      <div class="moods card">
+        <div class="mood"><div class="ball " role="img" aria-label="Bounce, a little tired"><img src="/assets/art/villager_bounce_shadow.svg" alt=""><img src="/assets/art/villager_bounce_body.svg" alt=""><img src="/assets/art/villager_bounce_eyes_tired.svg" alt=""></div><span>Missed yesterday</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="mood"><div class="ball " role="img" aria-label="Bounce, happy to see you back"><img src="/assets/art/villager_bounce_shadow.svg" alt=""><img src="/assets/art/villager_bounce_body.svg" alt=""><img src="/assets/art/villager_bounce_eyes_happy.svg" alt=""></div><span>You’re back</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="background:var(--sand);border-top:3px solid var(--ink)">
+    <div class="wrap">
+      <div class="feature">
+        <div class="f-copy">
+          <p class="kicker">Letters and discoveries</p>
+          <h2>They write to you. And notice things.</h2>
+          <p>Your villagers send you a letter when they move into a new house. After two weeks of a habit, they start noticing patterns: “On reading days, you do more walking.”</p>
+          <p>Every discovery goes into your album.</p>
+        </div>
+        <div class="f-shots">
+          <div class="phone"><img src="/assets/screens/letter-bounce.webp" alt="A letter from Bounce in the mailbox." loading="lazy" width="603" height="1311"></div>
+          <div class="phone"><img src="/assets/screens/discovery.webp" alt="A discovery found by Bookmark: on reading days, you do more walking." loading="lazy" width="603" height="1311"></div>
+        </div>
+      </div>
+      <div class="feature flip">
+        <div class="f-copy">
+          <p class="kicker">Friends</p>
+          <h2>Visit friends. Habits stay private.</h2>
+          <p>Add a friend with a code and walk around their village. Send a lantern a day, or a letter signed by one of your villagers.</p>
+          <p>Friends see your villagers and how lit their houses are. They never see the names of your habits.</p>
+        </div>
+        <div class="f-shots">
+          <div class="phone"><img src="/assets/screens/friends.webp" alt="Visiting Sam’s village, with Lantern, Letter and Villager buttons." loading="lazy" width="603" height="1311"></div>
+          <div class="phone"><img src="/assets/screens/letter.webp" alt="A letter from a friend on luxury paper." loading="lazy" width="603" height="1311"></div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="f-copy">
+          <p class="kicker">The daily Gazette <span class="pass-pill">Village Pass</span></p>
+          <h2>A morning paper written by your villagers</h2>
+          <p>Every morning, the Tickwick Gazette tells the story of your street from what you really did yesterday. On some days, the villagers star in a little episode of their own.</p>
+        </div>
+        <div class="f-shots">
+          <div class="phone"><img src="/assets/screens/journal.webp" alt="The Journal tab: today’s Gazette cover, “Bounce keeps the lantern warm”, and a discovery from Bookmark." loading="lazy" width="603" height="1311"></div>
+          <div class="phone"><img src="/assets/screens/gazette-serial.webp" alt="Page 2 of the Gazette: the street serial, “The lantern that hums”." loading="lazy" width="603" height="1311"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block pass" id="pass">
+    <div class="wrap">
+      <div class="block-head center">
+        <p class="kicker">Free or Village Pass</p>
+        <h2>Free to start, no time limit</h2>
+        <p>Tickwick is free with up to 5 villagers, and the free village is complete. The Village Pass gives you more room to grow.</p>
+      </div>
+      <div class="plans">
+        <div class="plan free card">
+          <h3>Free</h3>
+          <p class="price">€0</p>
+          <p class="price-note">Forever, with no ads</p>
+          <ul>
+            <li>Up to 5 villagers on Main street</li>
+            <li>Ranks, houses and rank looks</li>
+            <li>Letters, discoveries and the evening question</li>
+            <li>Calendar, streaks and stats</li>
+            <li>Friends, lanterns and letters</li>
+            <li>A free backup of your village</li>
+          </ul>
+        </div>
+        <div class="plan vp card">
+          <h3>Village Pass</h3>
+          <p class="price">€39.99 a year</p>
+          <p class="price-note">7 days free first · or €9.99 a month</p>
+          <ul>
+            <li>Unlimited villagers</li>
+            <li>Three new quarters: the forest, the mountain and the lake</li>
+            <li>Premium looks for every villager</li>
+            <li>The daily Gazette, written by your villagers</li>
+            <li>More with friends: villagers who visit in person, luxury letters</li>
+            <li>Habit insights</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small-print">The free trial comes with the yearly plan. Prices may vary by country. The subscription renews automatically unless you cancel it at least 24 hours before the end of the period, in your Apple Account settings. If you stop, your village and its history stay.</p>
+    </div>
+  </section>
+
+  <section class="block promise">
+    <div class="wrap">
+      <div class="block-head center">
+        <p class="kicker">Our promise</p>
+        <h2>No ads. No tracking.</h2>
+        <p>And no AI in the app: your villagers speak in lines written ahead of time, filled with what you really did.</p>
+      </div>
+      <div class="promise-grid">
+        <div class="card"><h3>Your phone first</h3><p>Your village lives on your phone, with a free backup on our server in the European Union so it survives a new phone.</p></div>
+        <div class="card"><h3>Private by default</h3><p>We never sell your data or follow you across apps. Anonymous usage stats can be turned off in Léa’s house.</p></div>
+        <div class="card"><h3>Yours to keep or delete</h3><p>Export your village, or delete it from the phone and from our server, whenever you want. <a href="/privacy">Read the privacy page</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <svg class="sky" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true"><rect width="1440" height="1000" fill="#3A3369"/><path d="M0 120 Q90 108 180 120 Q270 132 360 120 Q450 108 540 120 Q630 132 720 120 Q810 108 900 120 Q990 132 1080 120 Q1170 108 1260 120 Q1350 132 1440 120 V1000 H0 Z" fill="#544479"/><path d="M0 240 Q90 228 180 240 Q270 252 360 240 Q450 228 540 240 Q630 252 720 240 Q810 228 900 240 Q990 252 1080 240 Q1170 228 1260 240 Q1350 252 1440 240 V1000 H0 Z" fill="#7E5389"/><path d="M0 340 Q90 328 180 340 Q270 352 360 340 Q450 328 540 340 Q630 352 720 340 Q810 328 900 340 Q990 352 1080 340 Q1170 328 1260 340 Q1350 352 1440 340 V1000 H0 Z" fill="#AE658B"/><path d="M0 420 Q90 408 180 420 Q270 432 360 420 Q450 408 540 420 Q630 432 720 420 Q810 408 900 420 Q990 432 1080 420 Q1170 408 1260 420 Q1350 432 1440 420 V1000 H0 Z" fill="#D67F84"/><path d="M0 500 Q90 488 180 500 Q270 512 360 500 Q450 488 540 500 Q630 512 720 500 Q810 488 900 500 Q990 512 1080 500 Q1170 488 1260 500 Q1350 512 1440 500 V1000 H0 Z" fill="#EBA283"/></svg>
+    <svg class="star" style="left:90.0%;top:16.2%;width:6px;height:6px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:53.2%;top:31.8%;width:8px;height:8px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:63.4%;top:25.7%;width:6px;height:6px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:80.0%;top:33.3%;width:10px;height:10px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:79.7%;top:10.4%;width:8px;height:8px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:35.8%;top:4.1%;width:6px;height:6px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:78.4%;top:20.5%;width:6px;height:6px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:68.9%;top:38.4%;width:8px;height:8px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:80.2%;top:29.8%;width:8px;height:8px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:94.6%;top:16.5%;width:6px;height:6px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:11.0%;top:20.4%;width:8px;height:8px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:21.0%;top:26.1%;width:10px;height:10px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:83.4%;top:20.7%;width:10px;height:10px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:34.7%;top:26.8%;width:10px;height:10px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:12.8%;top:17.4%;width:10px;height:10px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:74.5%;top:20.7%;width:6px;height:6px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:43.5%;top:26.5%;width:6px;height:6px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg><svg class="star" style="left:79.5%;top:39.0%;width:8px;height:8px;opacity:0.8" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#FFF3C4"/></svg>
+    <div class="wrap">
+      <h2>Your first villager is waiting.</h2>
+      <p>The lantern by your plot is already lit.</p>
+      <div class="cta-row" style="margin-top:28px">
+        <span class="btn store is-soon" data-store><span class="apple-line"><small>Coming soon</small>on the App Store</span></span>
+      </div>
+    </div>
+    <div class="closing-street" aria-hidden="true">
+      <div class="ball"><img src="/assets/art/villager_wander_shadow.svg" alt=""><img src="/assets/art/villager_wander_body.svg" alt=""><img src="/assets/art/villager_wander_eyes_happy.svg" alt=""></div>
+      <div class="ball"><img src="/assets/art/villager_polly_shadow.svg" alt=""><img src="/assets/art/villager_polly_body.svg" alt=""><img src="/assets/art/villager_polly_eyes_happy.svg" alt=""></div>
+      <div class="ball"><img src="/assets/art/villager_crunch_shadow.svg" alt=""><img src="/assets/art/villager_crunch_body.svg" alt=""><img src="/assets/art/villager_crunch_eyes_happy.svg" alt=""></div>
+      <div class="ball"><img src="/assets/art/villager_bounce_shadow.svg" alt=""><img src="/assets/art/villager_bounce_body.svg" alt=""><img src="/assets/art/villager_bounce_eyes_happy.svg" alt=""></div>
+      <div class="ball"><img src="/assets/art/villager_snooze_shadow.svg" alt=""><img src="/assets/art/villager_snooze_body.svg" alt=""><img src="/assets/art/villager_snooze_eyes_happy.svg" alt=""></div>
+      <div class="ball"><img src="/assets/art/villager_jingle_shadow.svg" alt=""><img src="/assets/art/villager_jingle_body.svg" alt=""><img src="/assets/art/villager_jingle_eyes_happy.svg" alt=""></div>
+      <div class="ball"><img src="/assets/art/villager_hugs_shadow.svg" alt=""><img src="/assets/art/villager_hugs_body.svg" alt=""><img src="/assets/art/villager_hugs_eyes_happy.svg" alt=""></div>
+      <div class="ball"><img src="/assets/art/villager_doodle_shadow.svg" alt=""><img src="/assets/art/villager_doodle_body.svg" alt=""><img src="/assets/art/villager_doodle_eyes_happy.svg" alt=""></div>
+    </div>
+    <div class="closing-ground"></div>
+  </section>
 </main>
-<script>
-  var m = location.pathname.match(/^\/i\/([A-Za-z]{3})-?([0-9]{4})\/?$/);
-  if (m) {
-    var code = m[1].toUpperCase() + '-' + m[2];
-    document.getElementById('title').textContent = 'A friend invites you to Tickwick';
-    document.getElementById('line').textContent = 'Their village is waiting for yours. Your friend’s code:';
-    var c = document.getElementById('code'); c.textContent = code; c.hidden = false;
-    document.getElementById('how').hidden = false;
-  }
-</script>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><img src="/assets/art/AppIcon.svg" alt="">Tickwick</a>
+      <p class="small">A cosy village for your habits. Published by Aurélien Eveillard, entrepreneur individuel, Angers, France.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/support">Help</a>
+      <a href="/privacy">Privacy</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+      <a href="mailto:hello@tickwick.app">hello@tickwick.app</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/site.js"></script>
 </body>
 </html>

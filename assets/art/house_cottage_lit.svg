@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" width="320" height="280">
+
+<path d="M102 205 L102 188 Q112 176 122 188 L122 205 Z M198 205 L198 188 Q208 176 218 188 L218 205 Z" fill="#FFC65C"></path><circle cx="160" cy="122" r="9" fill="#FFC65C"></circle>
+<path d="M112 179 L112 205 M102 194 L122 194 M208 179 L208 205 M198 194 L218 194 M160 113 L160 131 M151 122 L169 122" stroke="#4A2E1F" stroke-width="2"></path>
+</svg>
